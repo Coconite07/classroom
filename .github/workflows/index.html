@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mi Web</title>
+    <style>
+        body {
+            margin: 0;
+            background: white;
+            font-family: Arial, sans-serif;
+        }
+
+        #contenido {
+            display: none;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="contenido">
+    <h1>Bienvenido a la web real 🚀</h1>
+    <p>Aquí está todo el contenido verdadero.</p>
+</div>
+
+<script>
+    const codigoCorrecto = "1102";
+    const classroom = "https://classroom.google.com";
+
+    let entrada = "";
+
+    document.addEventListener("keydown", function(e) {
+        entrada += e.key;
+
+        if (entrada.includes(codigoCorrecto)) {
+            document.getElementById("contenido").style.display = "block";
+            document.body.style.background = "#f4f4f4";
+        }
+
+        if (entrada.length > 10) {
+            entrada = entrada.slice(-10);
+        }
+    });
+
+    document.addEventListener("click", function() {
+        if (!entrada.includes(codigoCorrecto)) {
+            window.location.href = classroom;
+        }
+    });
+</script>
+
+</body>
+</html>
